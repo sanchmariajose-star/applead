@@ -1,9 +1,12 @@
+"use client";
+
 import Sidebar from "@/components/Sidebar";
 import Button from "@/components/Button";
-import { tareas } from "@/lib/mock-data";
+import { useStore } from "@/lib/store";
 import { CheckCircle2 } from "lucide-react";
 
 export default function Tareas() {
+  const { tareas, completeTarea } = useStore();
   const vencidas = tareas.filter((t) => t.vencida);
   const proximas = tareas.filter((t) => !t.vencida);
 
@@ -38,7 +41,7 @@ export default function Tareas() {
                       {t.leadNombre} · vencía {t.vence}
                     </p>
                   </div>
-                  <Button variant="ghost">
+                  <Button variant="ghost" onClick={() => completeTarea(t.id)}>
                     <CheckCircle2 size={14} /> Completar
                   </Button>
                 </div>
@@ -64,7 +67,7 @@ export default function Tareas() {
                     {t.leadNombre} · vence {t.vence}
                   </p>
                 </div>
-                <Button variant="ghost">
+                <Button variant="ghost" onClick={() => completeTarea(t.id)}>
                   <CheckCircle2 size={14} /> Completar
                 </Button>
               </div>

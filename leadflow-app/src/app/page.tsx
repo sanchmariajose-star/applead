@@ -1,10 +1,13 @@
+"use client";
+
 import Sidebar from "@/components/Sidebar";
 import SummaryCard from "@/components/SummaryCard";
 import LeadCard from "@/components/LeadCard";
-import { leads } from "@/lib/mock-data";
+import { useStore } from "@/lib/store";
 import { UserPlus, MessageCircle, AlertTriangle, FileText } from "lucide-react";
 
 export default function VistaHoy() {
+  const { leads } = useStore();
   const nuevos = leads.filter((l) => l.etapa === "nuevo");
   const enConversacion = leads.filter((l) => ["contactado", "respondio"].includes(l.etapa));
   const enRiesgo = leads.filter((l) => l.temperatura === "riesgo" || l.diasSinRespuesta >= 5);

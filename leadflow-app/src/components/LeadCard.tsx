@@ -1,9 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import { Lead } from "@/lib/types";
+import { useStore } from "@/lib/store";
 import StageBadge from "./StageBadge";
 import Button from "./Button";
-import { Copy, PhoneCall, CalendarPlus, XCircle, Flame } from "lucide-react";
+import { Copy, Check, PhoneCall, CalendarPlus, XCircle, Flame } from "lucide-react";
 
 const temperatureIcon: Record<string, string> = {
   caliente: "var(--color-warm-action)",
@@ -14,6 +16,20 @@ const temperatureIcon: Record<string, string> = {
 };
 
 export default function LeadCard({ lead }: { lead: Lead }) {
+  const { markContacted, setLeadStage, addTarea } = useStore();
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(lead.contexto);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  const handleAgendarTarea = () => {
+    const descripcion = window.prompt("¿Qué tarea querés agendar?", "Hacer seguimiento");
+    if (descripcion) addTarea(lead.id, lead.nombre, descripcion, "Mañana");
+  };
+
   return (
     <div
       className="rounded-[20px] p-5 flex flex-col gap-3"
@@ -42,16 +58,16 @@ export default function LeadCard({ lead }: { lead: Lead }) {
       </div>
 
       <div className="flex flex-wrap gap-2 mt-1">
-        <Button variant="primary">
-          <Copy size={14} /> Copiar mensaje
+        <Button variant="primary" onClick={handleCopy}>
+          {copied ? <Check size={14} /> : <Copy size={14} />} {copied ? "Copiado" : "Copiar mensaje"}
         </Button>
-        <Button variant="ghost">
+        <Button variant="ghost" onClick={() => markContacted(lead.id)}>
           <PhoneCall size={14} /> Marcar llamado
         </Button>
-        <Button variant="ghost">
+        <Button variant="ghost" onClick={handleAgendarTarea}>
           <CalendarPlus size={14} /> Agendar tarea
         </Button>
-        <Button variant="ghost">
+        <Button variant="ghost" onClick={() => setLeadStage(lead.id, "perdido")}>
           <XCircle size={14} /> Mover a perdido
         </Button>
       </div>

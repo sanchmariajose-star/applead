@@ -1,5 +1,7 @@
+"use client";
+
 import Sidebar from "@/components/Sidebar";
-import { leads } from "@/lib/mock-data";
+import { useStore } from "@/lib/store";
 
 function Metric({ label, value, color }: { label: string; value: string | number; color?: string }) {
   return (
@@ -18,6 +20,7 @@ function Metric({ label, value, color }: { label: string; value: string | number
 }
 
 export default function Dashboard() {
+  const { leads } = useStore();
   const total = leads.length;
   const contactados = leads.filter((l) => l.etapa !== "nuevo").length;
   const ganados = leads.filter((l) => l.etapa === "ganado").length;

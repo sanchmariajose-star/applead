@@ -1,6 +1,8 @@
+"use client";
+
 import Sidebar from "@/components/Sidebar";
-import StageBadge from "@/components/StageBadge";
-import { leads, stageLabels } from "@/lib/mock-data";
+import { useStore } from "@/lib/store";
+import { stageLabels } from "@/lib/mock-data";
 import { Flame } from "lucide-react";
 
 const order = [
@@ -17,6 +19,7 @@ const order = [
 ];
 
 export default function Pipeline() {
+  const { leads } = useStore();
   return (
     <div className="flex min-h-screen">
       <Sidebar active="/pipeline" />
